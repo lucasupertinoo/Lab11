@@ -11,6 +11,7 @@ class Controller:
 
     def handle_calcola(self, e):
         """Callback per il bottone 'Calcola tratte'."""
+        # Vanno gestite tutte le eccezioni possibili
         year = self._view.txt_anno.value
         try:
             year_n = int(year)
@@ -85,4 +86,7 @@ class Controller:
         # il value del dropdown è la key dell'opzione, cioè l'id della stazione
         id_stazione = int(e.control.value)
         self._current_stazione = next((s for s in self._model.get_nodes() if s.id == id_stazione), None)
+        # Cerca tra i nodi del modello la stazione con id corrispondente a `id_stazione`
+        # (fermandosi al primo riscontro) e la assegna a `self._current_stazione`;
+        # restituisce `None` se nessuna stazione ha quell'id.
         print("Stazione selezionata:", self._current_stazione)
