@@ -15,3 +15,7 @@ class Stazioni:
 
     def __repr__(self):
         return f"[{self.id}] {self.nome} ({self.localita})"
+
+    def __hash__(self):
+        return hash(self.id)
+    # Stazioni deve essere hashable dato che devo costruire il grafo con le stazioni come nodi

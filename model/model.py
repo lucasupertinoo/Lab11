@@ -38,8 +38,8 @@ class Model:
         Restituisce la lista delle stazioni presenti nel grafo.
         :return: lista delle stazioni presenti nel grafo.
         """
-        num_nodi = self.G.number_of_nodes()
-        return num_nodi
+
+        return list(self.G.nodes())
 
     def get_num_neighbors(self, node):
         """
@@ -75,26 +75,23 @@ class Model:
         return a
         """
         # TECNICA I
-        # Commento la tecnica più breve:
-        """
         reachable = [nodo for nodo in nx.bfs_tree(self.G, start) if nodo != start]
-        """
         # Calcola i nodi raggiungibili da `start` tramite visita BFS di NetworkX
         # ed esclude il nodo di partenza `start` dall'elenco restituito.
 
         # TECNICA II: algoritmo ricorsivo DFS
 
-        visitati = {start}      # Come prima cosa mi metto il punto di partenza nei visitati
+        visitati = {start}  # Come prima cosa mi metto il punto di partenza nei visitati
 
         def dfs(nodo):
             res = []
-            for v in self.G.neighbors(nodo):    # Prendo i vicini del nodo
+            for v in self.G.neighbors(nodo):  # Prendo i vicini del nodo
                 if v not in visitati:
                     visitati.add(v)
                     res.append(v)
-                    res.extend(dfs(v))      # Aggiungo a res i vicini ottenuti richiamando ricorsivamente la funzione
-                                            # All'interno della richiamata di dfs passo v che sarebbero i vicini del nodo (uno alla volta)
-                                            # Quando sono finiti si attiva il return e torna indietro
+                    res.extend(dfs(v))  # Aggiungo a res i vicini ottenuti richiamando ricorsivamente la funzione
+                                        # All'interno della richiamata di dfs passo v che sarebbero i vicini del nodo (uno alla volta)
+                                        # Quando sono finiti si attiva il return e torna indietro
             return res
 
         reachable_dfs = dfs(start)
